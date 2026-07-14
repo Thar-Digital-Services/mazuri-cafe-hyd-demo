@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Mazuri Cafe &amp; Restaurant — Time-travel via chai, biryani &amp; cinema</title>
+<meta name="description" content="Mazuri Cafe & Restaurant, Banjara Hills, Hyderabad — an old-Hyderabad Irani-cafe reborn. Mutton dum biryani, Irani chai, bun-maska. Reserve direct, order direct." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500;1,600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Chango&family=Rock+Salt&family=Special+Elite&family=Bebas+Neue&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+<link rel="apple-touch-icon" href="assets/favicon.svg" />
+<style>
+  :root{
+    --cream:#f4e9d6;      /* aged paper / lime-wash cream */
+    --paper:#efe2ca;
+    --paper-2:#e8d7ba;
+    --sepia:#2c1b12;      /* deep sepia ink */
+    --sepia-2:#4a3020;
+    --maroon:#7a1f22;     /* old-cinema deep maroon */
+    --maroon-d:#5e1517;
+    --bottle:#2f4a37;     /* bottle green */
+    --bottle-d:#233a2b;
+    --mustard:#d99a1c;    /* mustard / brass */
+    --gold:#e8c24a;
+    --terra:#b45a34;      /* terracotta / mud */
+    --muted:#7c6144;
+    --line:#cdb890;
+    --maxw:1240px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--cream);color:var(--sepia);
+    font-family:'DM Sans',system-ui,sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+    background-image:
+      radial-gradient(circle at 12% 8%, rgba(122,31,34,.05), transparent 42%),
+      radial-gradient(circle at 88% 92%, rgba(47,74,55,.06), transparent 45%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.045'/%3E%3C/svg%3E");
+  }
+  .display{font-family:'Playfair Display',Georgia,serif}
+  .cormorant{font-family:'Cormorant Garamond',Georgia,serif}
+  .bebas{font-family:'Bebas Neue',Impact,sans-serif;letter-spacing:.04em}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 clamp(1.1rem,4vw,2.6rem);position:relative}
+  a{color:inherit;text-decoration:none}
+  img{display:block;max-width:100%}
+
+  .btn{display:inline-flex;align-items:center;gap:.5rem;font-weight:600;border-radius:2px;padding:.9rem 1.5rem;transition:transform .2s ease,background .2s ease,color .2s ease;border:1.5px solid transparent;cursor:pointer;font-size:.95rem;letter-spacing:.02em}
+  .btn:active{transform:scale(.97)}
+  .btn-primary{background:var(--maroon);color:var(--cream)}
+  .btn-primary:hover{background:var(--maroon-d)}
+  .btn-ghost{border-color:var(--sepia);color:var(--sepia)}
+  .btn-ghost:hover{background:var(--sepia);color:var(--cream)}
+  .btn-gold{background:var(--gold);color:var(--sepia)}
+  .btn-gold:hover{background:var(--mustard)}
+
+  /* ticket-stub pill */
+  .pill{position:relative;display:inline-flex;align-items:center;gap:.4rem;background:var(--paper);border:1px dashed var(--muted);border-radius:3px;padding:.42rem .9rem;font-size:.8rem;font-weight:600;color:var(--sepia-2)}
+  .star{color:var(--maroon)}
+  .eyebrow{color:var(--maroon);font-weight:700;letter-spacing:.28em;text-transform:uppercase;font-size:.7rem}
+  .arrow{transition:transform .2s ease}
+  .order:hover .arrow{transform:translateX(4px)}
+
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.marquee__track,.reel{animation:none!important}}
+
+  /* concept banner */
+  .mock-banner{background:var(--bottle-d);color:var(--paper);text-align:center;font-size:.76rem;letter-spacing:.06em;padding:.5rem .8rem}
+  .mock-banner b{color:var(--gold)}
+
+  /* gingham divider strip */
+  .gingham{height:12px;background-image:
+    linear-gradient(45deg, rgba(122,31,34,.55) 25%, transparent 25%, transparent 75%, rgba(122,31,34,.55) 75%),
+    linear-gradient(45deg, rgba(122,31,34,.55) 25%, transparent 25%, transparent 75%, rgba(122,31,34,.55) 75%);
+    background-size:12px 12px;background-position:0 0,6px 6px;background-color:var(--paper-2)}
+
+  /* brand / logo */
+  .brand{display:flex;align-items:center;gap:.7rem}
+  .logo-badge{height:44px;width:auto;display:block;filter:drop-shadow(0 3px 6px rgba(44,27,18,.28))}
+  .wordmark{font-family:'DM Sans';font-weight:700;font-size:.62rem;letter-spacing:.26em;color:var(--maroon);text-transform:uppercase;line-height:1.3}
+  .wordmark small{display:block;font-weight:600;font-size:.58rem;letter-spacing:.22em;color:var(--muted);text-transform:uppercase;margin-top:.1rem}
+
+  header.site{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(28,17,11,.96);backdrop-filter:blur(8px);border-bottom:1px solid rgba(244,233,214,.14);color:var(--cream);transform:translateY(-100%);transition:transform .38s ease}
+  header.site.stuck{transform:translateY(0)}
+  header.site .brand small,header.site .nav-links a{color:var(--cream)}
+  header.site .nav-links a:hover{color:var(--gold)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:72px;gap:1rem}
+  .nav-links{display:none;gap:1.7rem;font-weight:600;color:var(--sepia-2);font-size:.9rem;letter-spacing:.04em}
+  .nav-links a{position:relative}
+  .nav-links a:hover{color:var(--maroon)}
+  .nav-cta{display:none}
+  @media(min-width:940px){.nav-links{display:flex}.nav-cta{display:inline-flex}}
+
+  /* marquee */
+  /* bulb-framed cinema marquee */
+  .marquee{position:relative;background:linear-gradient(#3a1113,#2a0d0e);color:var(--gold);overflow:hidden;white-space:nowrap;padding:18px 0;border-top:2px solid #1c0809;border-bottom:2px solid #1c0809}
+  .marquee::before,.marquee::after{content:"";position:absolute;left:0;right:0;height:12px;z-index:2;pointer-events:none;
+    background-image:radial-gradient(circle at 6px 6px,#fff3c4 0 2px,#ecb63f 2px 3.4px,rgba(120,60,10,.5) 3.4px 4.6px,transparent 5px);
+    background-size:24px 12px;background-repeat:repeat-x}
+  .marquee::before{top:3px;animation:bulbTwinkle 1.3s steps(2) infinite}
+  .marquee::after{bottom:3px;animation:bulbTwinkle 1.3s steps(2) infinite .65s}
+  .marquee__track{display:inline-flex;animation:scroll 38s linear infinite;will-change:transform}
+  .marquee span{font-family:'Bebas Neue';font-size:1.3rem;letter-spacing:.16em;display:inline-flex;align-items:center;gap:2.4rem;padding-right:2.4rem;text-shadow:0 0 10px rgba(255,205,100,.45),0 1px 0 rgba(0,0,0,.5)}
+  .marquee .dot{color:#fff3c4;text-shadow:0 0 8px rgba(255,205,100,.7)}
+  @keyframes bulbTwinkle{0%{opacity:1}100%{opacity:.5}}
+  @keyframes scroll{to{transform:translateX(-50%)}}
+
+  /* ===== hero — "Now Showing" vintage cinema reel ===== */
+  .hero{position:relative;min-height:calc(100svh - 34px);overflow:hidden;background:#0d0805;
+    display:flex;align-items:center;justify-content:center;border-bottom:1px solid var(--line)}
+  /* cross-fading film frames (multi-image montage) */
+  .hero .frame{position:absolute;inset:0;z-index:0;background-position:center;background-size:cover;background-repeat:no-repeat;
+    filter:sepia(.55) contrast(1.08) brightness(.5) saturate(.82);opacity:0;transform:scale(1.04);
+    animation:reelPlay 60s linear infinite;will-change:opacity}
+  .hero .frame.f1{background-image:url("assets/ambience-sconces.jpg")}
+  .hero .frame.f2{background-image:url("assets/decor-wall.jpg");animation-delay:-15s}
+  .hero .frame.f3{background-image:url("assets/interior-cafe.jpg");animation-delay:-30s}
+  .hero .frame.f4{background-image:url("assets/ambience-lamp.jpg");animation-delay:-45s}
+  /* projector flicker — continuous & prominent */
+  /* vignette + centred darkening (title reads without a box) */
+  .hero .vig{position:absolute;inset:0;z-index:2;pointer-events:none;background:
+    radial-gradient(58% 52% at 50% 50%, rgba(13,8,5,.74), rgba(13,8,5,.3) 62%, transparent 80%),
+    radial-gradient(135% 100% at 50% 40%, transparent 40%, #0d0805 100%),
+    linear-gradient(180deg, rgba(13,8,5,.5), rgba(13,8,5,.12) 34%, rgba(13,8,5,.82))}
+  /* film grain */
+  .hero .grain{position:absolute;inset:0;z-index:3;pointer-events:none;opacity:.16;mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size:150px 150px}
+  /* vertical film scratches + dust — chaotic, non-repeating */
+  .hero .scratch{position:absolute;inset:0;z-index:3;pointer-events:none;mix-blend-mode:screen;opacity:0;
+    background:
+      linear-gradient(90deg,transparent 22%,rgba(255,248,224,.5) 22.12%,transparent 22.32%),
+      linear-gradient(90deg,transparent 61%,rgba(255,248,224,.35) 61.1%,transparent 61.24%);
+    animation:scr1 6s linear infinite}
+  .hero .scratch::after{content:"";position:absolute;inset:0;mix-blend-mode:screen;opacity:0;
+    background:
+      linear-gradient(90deg,transparent 39%,rgba(255,248,224,.45) 39.1%,transparent 39.26%),
+      linear-gradient(90deg,transparent 84%,rgba(255,248,224,.4) 84.1%,transparent 84.22%);
+    animation:scr2 8.5s linear infinite}
+  .sproc{position:absolute;top:0;bottom:0;width:46px;z-index:4;opacity:.9;overflow:hidden;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='46' height='42'%3E%3Cdefs%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3C/defs%3E%3Cpath fill='%230a0605' fill-opacity='0.9' fill-rule='evenodd' d='M0 0h46v42H0Z M14 13h18a3 3 0 013 3v8a3 3 0 01-3 3H14a3 3 0 01-3-3V16a3 3 0 013-3Z'/%3E%3Crect x='11' y='13' width='24' height='14' rx='3' fill='none' stroke='%23f4e9d6' stroke-opacity='.3'/%3E%3Crect x='12' y='14' width='22' height='12' rx='2' fill='none' stroke='%23000000' stroke-opacity='.45'/%3E%3Crect width='46' height='42' filter='url(%23w)' opacity='.1'/%3E%3C/svg%3E");
+    background-repeat:repeat-y;background-size:46px 42px}
+  .sproc.l{left:0}.sproc.r{right:0}
+  .sproc::after{content:"MAZURI SAFETY FILM \00B7 1992 \00B7 15 \00B7 15A \00B7 MAZURI SAFETY FILM \00B7 16 \00B7 16A \00B7 1992 \00B7 17 \00B7 17A";position:absolute;top:5px;writing-mode:vertical-rl;font-family:'Special Elite',monospace;font-size:6px;letter-spacing:.08em;color:rgba(230,219,192,.5);white-space:nowrap;pointer-events:none}
+  .sproc.l::after{right:3px}.sproc.r::after{left:3px}
+  .bulbs{position:absolute;top:12px;left:40px;right:40px;height:9px;z-index:4;border-radius:5px;
+    background:repeating-linear-gradient(90deg,var(--gold) 0 7px,transparent 7px 22px);
+    animation:bulbPulse 1.6s ease-in-out infinite}
+  .hero-reel{position:absolute;right:46px;top:32px;width:46px;height:46px;border-radius:50%;z-index:5;
+    border:4px solid var(--cream);background:radial-gradient(#1c110b 20%,transparent 22%);
+    box-shadow:0 0 0 3px #1c110b;animation:reelSpin 9s linear infinite}
+  .hero-reel:before,.hero-reel:after{content:"";position:absolute;inset:7px;border-radius:50%;border:2px dashed rgba(244,233,214,.7)}
+  .hero-inner{position:relative;z-index:6;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;padding:clamp(3rem,8vw,5rem) clamp(2.4rem,6vw,3.4rem)}
+  .now{font-family:'Bebas Neue',sans-serif;letter-spacing:.4em;font-size:.86rem;color:var(--sepia);
+    background:var(--gold);padding:6px 16px 4px;border-radius:2px;box-shadow:0 0 14px rgba(232,194,74,.35);animation:nowFlicker 4s linear infinite}
+  @keyframes nowFlicker{0%,88%,100%{opacity:1;box-shadow:0 0 14px rgba(232,194,74,.35)}90%{opacity:.55;box-shadow:0 0 4px rgba(232,194,74,.1)}92%{opacity:1}95%{opacity:.7}97%{opacity:1}}
+  .hero-logo{height:clamp(96px,16vw,190px);width:auto;margin:6px 0 20px;filter:drop-shadow(0 14px 34px rgba(0,0,0,.72)) saturate(.82) brightness(.97)}
+  h1.hero{background:transparent;min-height:0;display:block;font-family:'Chango',cursive;font-weight:400;text-transform:uppercase;font-size:clamp(1.8rem,4.2vw,3rem);line-height:1.14;letter-spacing:.03em;
+    color:var(--cream);margin:6px 0 22px;text-shadow:3px 3px 0 var(--maroon),6px 6px 0 rgba(0,0,0,.5),0 3px 22px rgba(0,0,0,.55);
+    animation:titleSettle 1.1s .3s cubic-bezier(.2,.7,.2,1) both}
+  h1.hero .tcomma{font-family:'Chango',cursive;color:var(--cream);text-shadow:3px 3px 0 var(--maroon),6px 6px 0 rgba(0,0,0,.5)}
+  h1.hero em{font-style:normal;font-family:'Rock Salt',cursive;color:var(--gold);font-weight:400;text-transform:none;font-size:.8em;line-height:1;text-shadow:2px 2px 0 rgba(0,0,0,.45)}
+  .hero .sub{font-family:'Special Elite',monospace;font-size:clamp(.95rem,2.1vw,1.18rem);letter-spacing:.04em;color:#f0d9ae;text-shadow:0 1px 3px rgba(0,0,0,.95),0 0 16px rgba(0,0,0,.8),0 0 34px rgba(0,0,0,.6)}
+  .ratings{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;justify-content:center;margin-top:1.4rem}
+  .ratings .pill{background:rgba(13,8,5,.55);border:1px solid rgba(244,233,214,.35);color:var(--cream)}
+  .ratings .pill .star{color:var(--gold)}
+  .cta-row{display:flex;flex-wrap:wrap;gap:.7rem;justify-content:center;margin-top:1.5rem}
+  .hero .btn-ghost{border-color:rgba(244,233,214,.6);color:var(--cream)}
+  .hero .btn-ghost:hover{background:var(--cream);color:var(--sepia)}
+  .hero .dust{position:absolute;inset:0;z-index:7;pointer-events:none;opacity:.09;mix-blend-mode:screen;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150'%3E%3Cfilter id='d'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23d)'/%3E%3C/svg%3E"),
+      radial-gradient(circle at 22% 30%,rgba(255,250,235,.5) 0 1px,transparent 2px),radial-gradient(circle at 68% 62%,rgba(255,250,235,.4) 0 1px,transparent 2px),radial-gradient(circle at 84% 20%,rgba(255,250,235,.4) 0 1px,transparent 2px);
+    background-size:150px 150px,100% 100%,100% 100%,100% 100%}
+  .projflash{position:fixed;inset:0;z-index:100;pointer-events:none;background:#fdf6e6;opacity:0}
+  .projflash.go{animation:projFlash .5s ease-out}
+  @keyframes projFlash{0%{opacity:0}28%{opacity:.82}100%{opacity:0}}
+  .hero + .gingham{margin-top:1.4rem}
+  .scroll-cue{position:absolute;bottom:24px;left:50%;transform:translateX(-50%) rotate(-.6deg);z-index:7;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;
+    font-family:'Special Elite',monospace;letter-spacing:.06em;font-size:.82rem;color:var(--cream);opacity:.92;text-shadow:0 1px 8px rgba(0,0,0,.85)}
+  .scroll-cue .arw{font-size:1.15rem;animation:cueBounce 1.6s ease-in-out infinite}
+  @keyframes cueBounce{0%,100%{transform:translateY(0);opacity:.65}50%{transform:translateY(6px);opacity:1}}
+  @keyframes reelPlay{
+    0%{opacity:1}
+    20%{opacity:1}
+    25%{opacity:0}
+    95%{opacity:0}
+    100%{opacity:1}}
+  @keyframes scr1{0%,7%{opacity:0;transform:translateX(0)}8%{opacity:.6}9.5%{opacity:0}38%{opacity:0}40%{opacity:.5;transform:translateX(-42%)}42%{opacity:0}69%{opacity:0}72%{opacity:.55;transform:translateX(30%)}74%{opacity:0}100%{opacity:0}}
+  @keyframes scr2{0%,16%{opacity:0}18%{opacity:.5;transform:translateX(20%)}20%{opacity:0}51%{opacity:0}54%{opacity:.45;transform:translateX(-26%)}56%{opacity:0}87%{opacity:0}90%{opacity:.5;transform:translateX(12%)}92%{opacity:0}100%{opacity:0}}
+  @keyframes reelSpin{to{transform:rotate(360deg)}}
+  @keyframes bulbPulse{0%,100%{opacity:.85}50%{opacity:.4}}
+  @keyframes titleSettle{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){
+    .hero .frame{animation:none;opacity:0}
+    .hero .frame.f1{opacity:1}
+    .hero .grain,.hero .scratch,.bulbs,.hero-reel{animation:none}
+    h1.hero{animation:none}}
+
+  section{padding:clamp(3rem,6vw,5.5rem) 0;position:relative}
+  h2.big{font-family:'Playfair Display';font-weight:700;font-size:clamp(2rem,4.7vw,3.4rem);line-height:1.05;letter-spacing:-.01em}
+  h2.big em{font-family:'Cormorant Garamond';font-style:italic;font-weight:600;color:var(--maroon)}
+
+  /* statement */
+  .statement{background:var(--sepia);color:var(--paper);position:relative;overflow:hidden}
+  .statement:before{content:"";position:absolute;inset:0;
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.06'/%3E%3C/svg%3E");pointer-events:none}
+  .statement .wrap{position:relative}
+  .statement h2{font-family:'Playfair Display';font-weight:700;font-size:clamp(2rem,5vw,3.7rem);line-height:1.08;letter-spacing:-.01em;max-width:20ch}
+  .statement h2 em{font-family:'Cormorant Garamond';font-style:italic;color:var(--gold);font-weight:600}
+  .statement p{color:#e6d3b3;font-size:1.08rem;max-width:52ch;margin:1.3rem 0 1.8rem}
+  .statement .num{font-family:'Playfair Display';color:var(--gold);font-weight:700}
+  .stat-row{display:flex;flex-wrap:wrap;gap:2.2rem;margin-top:2.2rem;padding-top:1.6rem;border-top:1px solid rgba(232,194,74,.28)}
+  .stat-row .s{min-width:120px}
+  .stat-row .s b{display:block;font-family:'Playfair Display';font-size:1.9rem;color:var(--gold);font-weight:700;line-height:1}
+  .stat-row .s span{font-size:.8rem;color:#cdb28a;letter-spacing:.05em}
+
+  /* menu spreads */
+  .kicker{display:flex;align-items:center;gap:.7rem;margin-bottom:.5rem}
+  .kicker .reel{width:22px;height:22px;color:var(--maroon)}
+  .spread{display:grid;grid-template-columns:1fr;gap:1.6rem;align-items:center;margin:clamp(2.2rem,5vw,4rem) 0}
+  @media(min-width:860px){.spread{grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,4.2rem)}.spread.rev .ph{order:2}}
+  .ph{position:relative;overflow:hidden;aspect-ratio:4/5;border:9px solid #fbf3e2;box-shadow:0 26px 52px -30px rgba(44,27,18,.65)}
+  .ph:after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 70px rgba(44,27,18,.3);pointer-events:none}
+  .ph img{width:100%;height:100%;object-fit:cover;filter:sepia(.24) saturate(1.06) contrast(1.02);transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+  .ph:hover img{transform:scale(1.05)}
+  .spread .no{font-family:'Bebas Neue';font-size:1.15rem;color:var(--maroon);letter-spacing:.1em}
+  .spread h3{font-family:'Playfair Display';font-weight:700;font-size:clamp(1.6rem,3.4vw,2.4rem);line-height:1.06;letter-spacing:-.01em;margin:.35rem 0 .6rem}
+  .spread p{color:var(--sepia-2);font-size:1.02rem;max-width:40ch}
+  .spread .meta{display:flex;align-items:center;gap:1.4rem;margin-top:1.2rem;flex-wrap:wrap}
+  .spread .price{font-family:'Playfair Display';font-weight:700;font-size:1.35rem}
+  .spread .order{font-weight:700;color:var(--maroon);display:inline-flex;align-items:center;gap:.4rem;letter-spacing:.02em}
+  .tag{font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--bottle);font-weight:700;border:1px solid var(--bottle);padding:.18rem .5rem;border-radius:2px}
+
+  /* signature chai / breakfast strip */
+  .chaistrip{background:var(--bottle);color:var(--paper);position:relative;overflow:hidden}
+  .chaistrip .grid{display:grid;grid-template-columns:1fr;gap:1.4rem}
+  @media(min-width:760px){.chaistrip .grid{grid-template-columns:repeat(3,1fr);gap:1.6rem}}
+  .chaicard{background:rgba(244,233,214,.06);border:1px dashed rgba(244,233,214,.35);border-radius:3px;padding:1.4rem}
+  .chaicard h4{font-family:'Playfair Display';font-weight:700;font-size:1.3rem;color:var(--gold)}
+  .chaicard p{color:#dbead0;font-size:.95rem;margin-top:.4rem}
+  .chaicard .p{font-family:'Bebas Neue';font-size:1.1rem;letter-spacing:.06em;margin-top:.6rem;color:#fff}
+
+  /* what your site can do */
+  .feat{background:var(--paper-2)}
+  .feat-grid{display:grid;grid-template-columns:1fr;gap:1rem;margin-top:2rem}
+  @media(min-width:640px){.feat-grid{grid-template-columns:1fr 1fr}}
+  @media(min-width:980px){.feat-grid{grid-template-columns:repeat(3,1fr)}}
+  .feat-card{position:relative;background:var(--cream);border:1px solid var(--line);border-radius:4px;padding:1.5rem 1.4rem;overflow:hidden}
+  .feat-card:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--maroon)}
+  .feat-card .ic{width:34px;height:34px;color:var(--maroon);margin-bottom:.7rem}
+  .feat-card h4{font-family:'Playfair Display';font-weight:700;font-size:1.2rem;margin-bottom:.35rem}
+  .feat-card p{color:var(--sepia-2);font-size:.94rem}
+  .addon{display:inline-block;margin-top:.8rem;font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mustard);font-weight:700;border:1px dashed var(--mustard);padding:.2rem .5rem;border-radius:2px}
+
+  /* story */
+  .story{background:var(--sepia);color:var(--paper);position:relative;overflow:hidden}
+  .story:before{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.05'/%3E%3C/svg%3E");pointer-events:none}
+  .story .wrap{position:relative}
+  .story-grid{display:grid;grid-template-columns:1fr;gap:2rem;align-items:center}
+  @media(min-width:880px){.story-grid{grid-template-columns:.9fr 1.1fr;gap:clamp(2rem,5vw,4rem)}}
+  .clip{position:relative;overflow:hidden;border:10px solid #fbf3e2;box-shadow:0 26px 50px -26px rgba(0,0,0,.7);transform:rotate(-2deg);max-width:400px;margin:0 auto;aspect-ratio:4/5}
+  .clip img{width:100%;height:100%;object-fit:cover;filter:sepia(.4) contrast(1.02)}
+  .clip:after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 70px rgba(44,27,18,.4);pointer-events:none}
+  .story h2{font-family:'Playfair Display';font-weight:700;font-size:clamp(1.9rem,4.4vw,3rem);line-height:1.08;letter-spacing:-.01em;margin:.5rem 0 .9rem}
+  .story h2 em{font-family:'Cormorant Garamond';font-style:italic;color:var(--gold)}
+  .story p{color:#e6d3b3;font-size:1.05rem;max-width:48ch}
+  .story .verbatim{font-family:'Cormorant Garamond';font-style:italic;font-size:1.5rem;color:var(--gold);line-height:1.35;margin:1.2rem 0;max-width:34ch}
+  .story .sign{font-family:'Playfair Display';font-weight:700;font-size:1.1rem;color:var(--paper);margin-top:1rem;letter-spacing:.02em}
+
+  /* gallery */
+  .gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:.85rem}
+  @media(min-width:720px){.gallery{grid-template-columns:repeat(4,1fr)}}
+  .gallery figure{position:relative;overflow:hidden;aspect-ratio:4/5;border:6px solid #fbf3e2;box-shadow:0 14px 30px -22px rgba(44,27,18,.6);transition:transform .35s ease}
+  .gallery figure:after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 50px rgba(44,27,18,.32);pointer-events:none}
+  .gallery figure:nth-child(3n){transform:rotate(-1.6deg)}
+  .gallery figure:nth-child(4n){transform:rotate(1.6deg)}
+  .gallery figure:hover{transform:scale(1.04) rotate(0)}
+  .gallery img{width:100%;height:100%;object-fit:cover;filter:sepia(.26) saturate(1.05)}
+
+  /* harlequin (logo-inspired diamond backdrop) */
+  .harlequin{position:relative;background-color:#f4e9d6;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='42' height='66'%3E%3Crect width='42' height='66' fill='%23f4e9d6'/%3E%3Cpolygon points='21,1 42,33 21,65 0,33' fill='%23e4d0a6'/%3E%3C/svg%3E");
+    background-size:42px 66px}
+  .harlequin::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.5;mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='.5'/%3E%3C/svg%3E");background-size:170px 170px}
+  .harlequin>*{position:relative;z-index:1}
+  /* reviews */
+  .rev-ratings{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+  .rpill{font-size:.82rem;font-weight:600;background:#fff;border:1px solid var(--line);border-radius:999px;padding:.42rem .9rem;color:var(--sepia)}
+  .rpill .star{color:var(--gold)}
+  .quote{font-family:'Cormorant Garamond';font-style:italic;font-weight:600;font-size:clamp(1.7rem,3.8vw,2.7rem);line-height:1.28;max-width:26ch;color:var(--sepia)}
+  .quote .mark{color:var(--maroon);font-family:'Playfair Display'}
+  .rev-grid{display:grid;grid-template-columns:1fr;gap:1rem;margin-top:1.8rem}
+  @media(min-width:760px){.rev-grid{grid-template-columns:repeat(3,1fr)}}
+  .rev{background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:1.3rem;position:relative}
+  .rev .star{letter-spacing:.15em;font-size:.9rem}
+  .rev p{font-size:.96rem;margin:.5rem 0;color:var(--sepia-2)}
+  .rev .who{color:var(--muted);font-size:.8rem;font-weight:700;letter-spacing:.03em}
+
+  /* visit */
+  .visit{background:var(--paper-2)}
+  .loc{background:var(--cream);border:1px solid var(--line);border-radius:6px;padding:1.6rem;display:flex;flex-direction:column;gap:.5rem;max-width:520px}
+  .loc h3{font-family:'Playfair Display';font-weight:700;font-size:1.4rem;display:flex;align-items:center;gap:.5rem}
+  .loc .meta{color:var(--sepia-2);font-size:.95rem}
+  .loc .hours{color:var(--muted);font-size:.88rem}
+  .loc .acts{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.7rem}
+  .loc .acts a{font-size:.85rem;padding:.65rem 1.1rem}
+
+  /* final */
+  .final{background:
+    linear-gradient(rgba(94,21,23,.9),rgba(35,58,43,.92));
+    color:var(--cream);border-radius:8px;padding:clamp(2.2rem,5vw,4rem);text-align:center;position:relative;overflow:hidden;border:2px solid var(--gold)}
+  .final:before{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.07'/%3E%3C/svg%3E");pointer-events:none}
+  .final .wrapf{position:relative}
+  .final h2{font-family:'Playfair Display';font-weight:700;font-size:clamp(2rem,5vw,3.4rem);line-height:1.08}
+  .final h2 em{font-family:'Cormorant Garamond';font-style:italic;color:var(--gold)}
+  .final p{color:#f0e2c9;margin:.9rem auto 1.7rem;max-width:44ch}
+  .final .btn-primary{background:var(--gold);color:var(--sepia)}
+  .final .btn-primary:hover{background:var(--mustard)}
+  .final .btn-ghost{border-color:rgba(244,233,214,.75);color:#fff}
+  .final .btn-ghost:hover{background:#fff;color:var(--maroon)}
+
+  footer.site{background:var(--sepia);color:#c9b48c;padding:2.6rem 0;border-top:2px solid var(--gold)}
+  .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1.2rem;align-items:center}
+  .foot .wordmark{color:var(--gold)}
+  .foot .wordmark small{color:#c9b48c}
+  .foot-mid{font-size:.9rem;max-width:34ch}
+  .credit{font-size:.76rem;opacity:.75;letter-spacing:.03em}
+  .credit b{color:var(--gold)}
+
+  /* ===== mobile ===== */
+  @media (max-width:640px){
+    html,body{max-width:100%;overflow-x:hidden}
+    img{max-width:100%}
+    .nav{justify-content:center}
+    .marquee span{font-size:.98rem;gap:1.5rem;padding-right:1.5rem}
+
+    .hero{min-height:calc(100svh - 34px)}
+    h1.hero{font-size:clamp(1.7rem,8vw,2.3rem);line-height:1.08}
+    .now{letter-spacing:.32em;font-size:.78rem}
+    .hero-logo{margin:16px 0 6px}
+    .eyebrow{letter-spacing:.16em}
+    .cta-row,.ratings{justify-content:center}
+    .sproc{width:14px}
+    .hero-reel{width:34px;height:34px;right:24px;top:24px}
+    .bulbs{left:24px;right:24px}
+    .hero .cta-row .btn{min-height:44px}
+
+    h2.big{text-align:center!important}
+    .kicker{justify-content:center}
+    #menu .wrap>.reveal{text-align:center;margin-left:auto;margin-right:auto}
+    .statement{text-align:center}
+    .statement h2,.statement p{margin-left:auto;margin-right:auto}
+    .stat-row{justify-content:center;text-align:center}
+    .spread{text-align:center}
+    .spread p{margin-left:auto;margin-right:auto}
+    .spread .meta{justify-content:center}
+    .feat .wrap>.reveal{text-align:center}
+    .story-grid>div{text-align:center}
+    .story p,.story .verbatim{margin-left:auto;margin-right:auto}
+    .story .sign{text-align:center}
+
+    #feed .wrap>div:first-child{flex-direction:column!important;align-items:center!important;text-align:center!important;gap:.7rem}
+    .gallery{grid-template-columns:1fr}
+    .gallery figure{transform:none!important}
+
+    .quote{text-align:center;margin-left:auto;margin-right:auto}
+    .rev{text-align:center}
+    .visit .wrap>h2.big{text-align:center!important}
+    .loc{text-align:center;margin-left:auto;margin-right:auto}
+    .loc h3,.loc .acts{justify-content:center}
+
+    .btn{padding:.95rem 1.4rem;min-height:44px}
+    .nav-links a,.order{min-height:44px;display:inline-flex;align-items:center}
+    .foot{flex-direction:column;align-items:center;text-align:center}
+    .foot-mid{margin:0 auto}
+  }
+</style>
+</head>
+<body id="top">
+  <div class="mock-banner">CONCEPT for <b>Mazuri</b> — designed by <b>Thar Digital</b> · your photos, your story, your brand</div>
+
+  <header class="site">
+    <div class="wrap nav">
+      <a class="brand" href="#top">
+        <img class="logo-badge" src="assets/logo.png" alt="Mazuri Cafe logo">
+        <span class="wordmark">Cafe &amp; Restaurant<small>Banjara Hills</small></span>
+      </a>
+      <nav class="nav-links">
+        <a href="#menu">Menu</a><a href="#chai">Chai &amp; Bakery</a><a href="#story">Our Story</a><a href="#feed">Feed</a><a href="#visit">Visit</a>
+      </nav>
+    </div>
+  </header>
+
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="frame f1" aria-hidden="true"></div>
+    <div class="frame f2" aria-hidden="true"></div>
+    <div class="frame f3" aria-hidden="true"></div>
+    <div class="frame f4" aria-hidden="true"></div>
+    <div class="vig" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
+    <div class="scratch" aria-hidden="true"></div>
+    <div class="dust" aria-hidden="true"></div>
+    <div class="sproc l" aria-hidden="true"></div><div class="sproc r" aria-hidden="true"></div>
+    <div class="hero-reel" aria-hidden="true"></div>
+    <div class="wrap hero-inner">
+      <span class="now">Now Showing</span>
+      <img class="hero-logo" src="assets/logo.png" alt="Mazuri Cafe &amp; Restaurant">
+      <h1 class="hero">Time-travel via <em>Irani Chai</em><span class="tcomma">,</span><br>biryani &amp; cinema.</h1>
+      <div class="sub">Single-screen nostalgia &amp; authentic Irani fare.</div>
+    </div>
+    <div class="scroll-cue" role="button" tabindex="0">~ roll the reel ~ <span class="arw">↓</span></div>
+  </div>
+
+  <div class="projflash" aria-hidden="true"></div>
+  <div class="marquee" aria-hidden="true"><div class="marquee__track"><span>Mutton Dum Biryani <i class="dot">✦</i> Irani Chai <i class="dot">✦</i> Bun Maska <i class="dot">✦</i> Double Ka Meetha <i class="dot">✦</i> Upar-Neechay Coffee <i class="dot">✦</i> Poori Kheema <i class="dot">✦</i> Nihari Paya <i class="dot">✦</i>&nbsp;&nbsp;</span><span>Mutton Dum Biryani <i class="dot">✦</i> Irani Chai <i class="dot">✦</i> Bun Maska <i class="dot">✦</i> Double Ka Meetha <i class="dot">✦</i> Upar-Neechay Coffee <i class="dot">✦</i> Poori Kheema <i class="dot">✦</i> Nihari Paya <i class="dot">✦</i>&nbsp;&nbsp;</span><span>Mutton Dum Biryani <i class="dot">✦</i> Irani Chai <i class="dot">✦</i> Bun Maska <i class="dot">✦</i> Double Ka Meetha <i class="dot">✦</i> Upar-Neechay Coffee <i class="dot">✦</i> Poori Kheema <i class="dot">✦</i> Nihari Paya <i class="dot">✦</i>&nbsp;&nbsp;</span><span>Mutton Dum Biryani <i class="dot">✦</i> Irani Chai <i class="dot">✦</i> Bun Maska <i class="dot">✦</i> Double Ka Meetha <i class="dot">✦</i> Upar-Neechay Coffee <i class="dot">✦</i> Poori Kheema <i class="dot">✦</i> Nihari Paya <i class="dot">✦</i>&nbsp;&nbsp;</span></div></div>
+
+  <!-- STATEMENT / BUSINESS CASE -->
+  <section class="statement"><div class="wrap reveal">
+    <span class="eyebrow" style="color:var(--gold)">Own your audience</span>
+    <h2 class="display" style="margin-top:.8rem">You&rsquo;ve earned <span style="color:var(--gold)">5,078</span> followers &amp; <span style="color:var(--gold)">770+</span> reviews. <em>Stop renting them out.</em></h2>
+    <p>Every reservation and every order runs through Zomato, Swiggy, District &amp; EazyDiner — a fat <strong style="color:#fff">18–30% commission</strong> on each, and your customer&rsquo;s details with it. Your own storefront turns that hard-earned audience into <strong style="color:var(--gold)">direct, commission-free</strong> bookings and orders. Same biryani. Same chai. Yours.</p>
+    <a class="btn btn-gold" href="#order">Keep more of every plate
+      <svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <div class="stat-row">
+      <div class="s"><b>6+</b><span>platforms holding<br>your reputation</span></div>
+      <div class="s"><b>18–30%</b><span>commission on<br>every delivery</span></div>
+      <div class="s"><b>0</b><span>customer emails<br>or numbers you own</span></div>
+    </div>
+  </div></section>
+
+  <!-- MENU SPREADS -->
+  <section id="menu"><div class="wrap">
+    <div class="reveal" style="max-width:48ch;margin-bottom:.5rem">
+      <div class="kicker"><svg class="reel" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm0 3.2A6.8 6.8 0 015.2 12 6.8 6.8 0 0112 5.2zm3.4 3.4a1.6 1.6 0 110 3.2 1.6 1.6 0 010-3.2zM8.6 8.6a1.6 1.6 0 110 3.2 1.6 1.6 0 010-3.2zM12 12.6a1.6 1.6 0 110 3.2 1.6 1.6 0 010-3.2z"/></svg><span class="eyebrow">The main feature</span></div>
+      <h2 class="big display" style="margin-top:.4rem">Royal Hyderabad,<br>plated on <em>red gingham.</em></h2>
+    </div>
+
+    <div class="spread reveal">
+      <div class="ph"><img loading="lazy" src="assets/food4.webp" alt="Chicken Dum Biryani"></div>
+      <div><div class="no">01 — Signature</div><h3 class="display">Chicken Dum Biryani</h3>
+        <p>Aged basmati, slow-sealed on the dum, a whole tender leg buried in saffron rice — the plate that made Mazuri a pilgrimage. Served with mirchi ka salan &amp; raita.</p>
+        <div class="meta"><span class="price">₹190 <span style="font-size:.9rem;color:var(--muted)">· single</span></span><span class="price">₹314 <span style="font-size:.9rem;color:var(--muted)">· full</span></span></div>
+        <div class="meta"><a class="order" href="#order">Order direct <svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div>
+    </div>
+
+    <div class="spread rev reveal">
+      <div class="ph"><img loading="lazy" src="assets/food5.webp" alt="Mutton Dum Biryani, steaming"></div>
+      <div><div class="no">02 — Most praised</div><h3 class="display">Mutton Dum Biryani</h3>
+        <p>"Outstanding." "Royal." The dish reviewers keep coming back for — aged basmati and slow-cooked mutton, built for two and made for sharing.</p>
+        <div class="meta"><span class="price">₹429 <span style="font-size:.9rem;color:var(--muted)">· serves 2</span></span><a class="order" href="#order">Order direct <svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div>
+    </div>
+
+    <div class="spread reveal">
+      <div class="ph"><img loading="lazy" src="assets/food2.webp" alt="Nihari Paya, slow-cooked trotters"></div>
+      <div><div class="no">03 — Old-Deccan classic</div><h3 class="display">Nihari &amp; Paya</h3>
+        <p>Trotters simmered overnight into a deep, spiced broth — the breakfast of old Hyderabad, ladled hot and mopped up with khameeri roti.</p>
+        <div class="meta"><span class="price">₹229</span><a class="order" href="#order">Order direct <svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div>
+    </div>
+
+    <div class="spread rev reveal">
+      <div class="ph"><img loading="lazy" src="assets/food7.webp" alt="Tangdi kabab, char-grilled chicken"></div>
+      <div><div class="no">04 — From the grill <span class="tag">sample</span></div><h3 class="display">Tangdi Kabab</h3>
+        <p>Char-smoked chicken legs, deep-marinated and blistered over coal, scattered with mint and served with a sharp green chutney. The starter that lands on every table.</p>
+        <div class="meta"><span class="price">₹289</span><a class="order" href="#order">Order direct <svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div>
+    </div>
+
+    <div class="spread reveal">
+      <div class="ph"><img loading="lazy" src="assets/food10.webp" alt="Double Ka Meetha, Hyderabadi bread pudding"></div>
+      <div><div class="no">05 — Sweet finish</div><h3 class="display">Double Ka Meetha</h3>
+        <p>Ghee-fried bread soaked in saffron-cardamom milk, crowned with slivered almonds &amp; cashew — the definitive Hyderabadi bread pudding, the way your grandmother remembers it.</p>
+        <div class="meta"><span class="price">₹181</span><a class="order" href="#order">Order direct <svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div>
+    </div>
+  </div></section>
+
+  <!-- CHAI & BAKERY STRIP -->
+  <section id="chai" class="chaistrip"><div class="wrap reveal">
+    <span class="eyebrow" style="color:var(--gold)">Irani cafe hours · from 7 AM</span>
+    <h2 class="big display" style="color:var(--gold);margin:.5rem 0 1.6rem">Chai, cutting, <span class="cormorant" style="font-style:italic;color:#fff">and a bun-maska.</span></h2>
+    <div class="grid">
+      <div class="chaicard">
+        <h4>Irani Chai &amp; Bun-Maska</h4>
+        <p>Strong, milky, brewed low and slow — poured beside a soft buttered bun. The pairing this cafe was built on.</p>
+        <div class="p">the signature combo</div>
+      </div>
+      <div class="chaicard">
+        <h4>Upar-Neechay Coffee</h4>
+        <p>The layered nostalgia coffee — milk below, decoction above, poured tableside. Old-Hyderabad theatre in a glass.</p>
+        <div class="p">a Mazuri specialty</div>
+      </div>
+      <div class="chaicard">
+        <h4>The Nostalgia Bakery</h4>
+        <p>Dilpasand, khara &amp; chand biscuit, cream buns, tutti-frutti, lukhmi — the biscuit-jar counter of a bygone lane.</p>
+        <div class="p">fresh at the counter</div>
+      </div>
+    </div>
+  </div></section>
+
+  <!-- WHAT YOUR SITE CAN DO -->
+  <section id="features" class="feat"><div class="wrap">
+    <div class="reveal" style="max-width:52ch">
+      <span class="eyebrow">The pitch, in features</span>
+      <h2 class="big display" style="margin-top:.5rem">What <em>your own</em> Mazuri site can do.</h2>
+      <p style="color:var(--sepia-2);margin-top:.8rem;font-size:1.05rem">Everything an aggregator does — but branded, commission-free, and yours. Add pieces as you grow.</p>
+    </div>
+    <div class="feat-grid reveal">
+      <div class="feat-card">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v14H4z"/><path d="M4 9h16M8 13h8M8 16h5"/></svg>
+        <h4>Live digital menu</h4>
+        <p>Your full menu with real photos, prices and specials — updated in seconds, no PDF, no aggregator layout.</p>
+        <span class="addon">optional add-on</span>
+      </div>
+      <div class="feat-card">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/><path d="M9 15l2 2 4-4"/></svg>
+        <h4>Direct table reservations</h4>
+        <p>Guests book straight into your table — commission-free, no EazyDiner in the middle taking a cut.</p>
+        <span class="addon">optional add-on</span>
+      </div>
+      <div class="feat-card">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 01-12.4 7.5L3 21l2-5.5A8.5 8.5 0 1121 11.5z"/></svg>
+        <h4>Direct ordering &amp; WhatsApp</h4>
+        <p>Pickup and delivery orders that come to you — plus one-tap WhatsApp so regulars order in a message.</p>
+        <span class="addon">optional add-on</span>
+      </div>
+      <div class="feat-card">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v12H8l-4 4z"/><circle cx="9" cy="10" r="1"/><circle cx="12" cy="10" r="1"/><circle cx="15" cy="10" r="1"/></svg>
+        <h4>Cinema-nights &amp; events</h4>
+        <p>Take bookings for private film-nights, live-music evenings &amp; group tables — the experiences aggregators can't sell.</p>
+        <span class="addon">optional add-on</span>
+      </div>
+      <div class="feat-card">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z"/></svg>
+        <h4>Reviews → Google funnel</h4>
+        <p>Consolidate ratings scattered across 6 platforms and gently steer happy diners toward your Google listing.</p>
+        <span class="addon">optional add-on</span>
+      </div>
+      <div class="feat-card">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 15l6-6"/><path d="M11 6l1-1a4 4 0 016 6l-1 1"/><path d="M13 18l-1 1a4 4 0 01-6-6l1-1"/></svg>
+        <h4>A bio link worth tapping</h4>
+        <p>Point 5,078 followers at one branded hub — menu, booking, ordering, story — instead of a bare Google-Maps pin.</p>
+        <span class="addon">optional add-on</span>
+      </div>
+    </div>
+  </div></section>
+
+  <!-- STORY -->
+  <section class="story" id="story"><div class="wrap reveal">
+    <div class="story-grid">
+      <figure class="clip"><img loading="lazy" src="assets/ambience-lamp.jpg" alt="A vintage fringed table lamp glowing against a sage lime-washed wall inside Mazuri Cafe"></figure>
+      <div>
+        <span class="eyebrow" style="color:var(--gold)">Our story</span>
+        <h2 class="display">A doorway into <em>old Hyderabad.</em></h2>
+        <p><em style="color:var(--gold);font-family:'Cormorant Garamond';font-size:1.15rem">Mazuri</em> — Swahili for <em style="color:var(--gold);font-family:'Cormorant Garamond';font-size:1.15rem">good, beautiful, a vibe</em> — the kind of name you give a place soaked in charm, nostalgia and warmth.</p>
+        <p style="margin-top:.8rem">Mazuri isn't decorated to look old — it's built to feel it. Mud floors underfoot. Lime-washed walls. A gramophone turning, evergreen Hindi melodies drifting between wooden windows and biscuit jars on the counter.</p>
+        <p style="margin-top:.8rem">Vintage film posters and 90s cartoons line the walls; red-gingham cloths cover every table. It's the Parsi-Irani cafe your grandfather described — rebuilt so a new city can walk in and remember a Hyderabad it never saw.</p>
+        <p class="verbatim">"Time-travel via chai. Biryani. Cinema. Flavours from forgotten lanes."</p>
+        <div class="sign">— Mazuri Cafe &amp; Restaurant, Banjara Hills</div>
+      </div>
+    </div>
+  </div></section>
+
+  <!-- GALLERY -->
+  <section id="feed"><div class="wrap">
+    <div class="reveal" style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:1rem;margin-bottom:1.4rem">
+      <div>
+        <span class="eyebrow">@mazuricafe</span>
+        <h2 class="big display" style="margin-top:.4rem">Straight from the counter.</h2>
+      </div>
+      <a class="btn btn-ghost" href="https://instagram.com/mazuricafe" target="_blank" rel="noopener">Follow · 5,078</a>
+    </div>
+    <div class="gallery reveal">
+      <figure><img loading="lazy" src="assets/food5.webp" alt="Chicken biryani, steaming"></figure>
+      <figure><img loading="lazy" src="assets/decor-wall.jpg" alt="The vintage-ad gallery wall — Bournvita, Campa Cola and old film posters around an antique clock"></figure>
+      <figure><img loading="lazy" src="assets/food7.webp" alt="Tangdi kabab"></figure>
+      <figure><img loading="lazy" src="assets/ambience-sconces.jpg" alt="Wooden louvred shutters lit by frosted-glass wall sconces at dusk inside Mazuri"></figure>
+      <figure><img loading="lazy" src="assets/food10.webp" alt="Double ka meetha"></figure>
+      <figure><img loading="lazy" src="assets/food1.webp" alt="Khara biscuits at the counter"></figure>
+      <figure><img loading="lazy" src="assets/food9.webp" alt="Rumali roti, fresh off the tawa"></figure>
+      <figure><img loading="lazy" src="assets/food6.webp" alt="Aloo-gosht rice bowl with salan"></figure>
+    </div>
+  </div></section>
+
+  <!-- REVIEWS -->
+  <section class="harlequin"><div class="wrap reveal">
+    <span class="eyebrow">774+ Google reviews · 4.2★ across platforms</span>
+    <div class="rev-ratings"><span class="rpill"><span class="star">★</span> 4.2 Google · 774</span><span class="rpill"><span class="star">★</span> 4.5 Justdial</span><span class="rpill">5,078 on Instagram</span></div>
+    <p class="quote" style="margin-top:.8rem"><span class="mark">“</span>Walking in feels like stepping back forty years — and the biryani lives up to the room.<span class="mark">”</span></p>
+    <div class="rev-grid">
+      <div class="rev"><div class="star">★★★★★</div><p>"The mutton dum biryani was outstanding — royal Hyderabadi flavour, aged basmati. Best in a while."</p><div class="who">— Google review</div></div>
+      <div class="rev"><div class="star">★★★★★</div><p>"Gramophone, old posters, red-checked tables — the vibe is unreal. Loved the Irani chai and bun-maska."</p><div class="who">— Zomato diner</div></div>
+      <div class="rev"><div class="star">★★★★☆</div><p>"Nostalgia done right. Get here early on weekends — it fills up fast, which tells you everything."</p><div class="who">— Local Guide</div></div>
+    </div>
+    <p style="margin-top:1.2rem;font-size:.82rem;color:var(--muted);font-style:italic">Representative of themes across public reviews; final site pulls live ratings.</p>
+  </div></section>
+
+  <!-- VISIT -->
+  <section id="reserve" class="visit"><div class="wrap reveal">
+    <span class="eyebrow">Find us</span>
+    <h2 class="big display" style="margin:.5rem 0 1.4rem">Step through the door.</h2>
+    <div class="loc">
+      <h3 class="display"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--maroon)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0116 0z"/><circle cx="12" cy="10" r="3"/></svg> Banjara Hills</h3>
+      <div class="meta">8-2-418/1, Resham Bagh, Road No. 4, Banjara Hills, Hyderabad, Telangana 500034</div>
+      <div class="hours">Open daily · 7:00 AM – 11:45 PM · +91 63059 73574 · Cost for two ~₹800</div>
+      <div class="acts">
+        <a class="btn btn-primary" href="#reserve">Reserve a Table</a>
+        <a class="btn btn-ghost" href="#order">Order</a>
+        <a class="btn btn-ghost" href="https://maps.google.com/?q=Mazuri+Cafe+Banjara+Hills" target="_blank" rel="noopener">Directions</a>
+      </div>
+    </div>
+  </div></section>
+
+  <!-- FINAL CTA -->
+  <section id="order"><div class="wrap"><div class="final reveal"><div class="wrapf">
+    <span class="eyebrow" style="color:var(--gold)">Your audience, your storefront</span>
+    <h2 class="display" style="margin-top:.5rem">Reserve direct. Order direct. <em>Keep what's yours.</em></h2>
+    <p>No app in the middle, no commission — just Mazuri and the people who already love it.</p>
+    <div style="display:flex;gap:.7rem;flex-wrap:wrap;justify-content:center">
+      <a class="btn btn-primary" href="#reserve">Reserve a Table</a>
+      <a class="btn btn-ghost" href="#order">Order Pickup / Delivery</a>
+    </div>
+  </div></div></div></section>
+
+  <div class="gingham" aria-hidden="true"></div>
+
+  <footer class="site"><div class="wrap foot">
+    <div class="brand"><img class="logo-badge" src="assets/logo.png" alt="Mazuri Cafe logo" style="height:52px"><span class="wordmark">Cafe &amp; Restaurant<small>Banjara Hills</small></span></div>
+    <div class="foot-mid">Banjara Hills, Hyderabad · Open daily 7 AM – 11:45 PM · +91 63059 73574 · @mazuricafe</div>
+    <div class="credit">Concept site · designed by <b>Thar Digital</b></div>
+  </div></footer>
+
+  <script>
+    const io = new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+    document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+    (function(){var hdr=document.querySelector('header.site'),h=document.querySelector('.hero');
+      if(!hdr||!h)return;var upd=function(){hdr.classList.toggle('stuck',window.scrollY>h.offsetHeight-90)};
+      window.addEventListener('scroll',upd,{passive:true});window.addEventListener('resize',upd);upd();})();
+    (function(){var cue=document.querySelector('.scroll-cue'),fl=document.querySelector('.projflash'),h=document.querySelector('.hero');
+      if(!cue)return;var go=function(){if(fl){fl.classList.remove('go');void fl.offsetWidth;fl.classList.add('go');}
+        window.scrollTo({top:(h?h.offsetHeight-70:600),behavior:'smooth'});};
+      cue.addEventListener('click',go);cue.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' ')go();});})();
+  </script>
+</body>
+</html>
